@@ -132,32 +132,32 @@ function dropdown(lang) {
   const t = T[lang];
   const items = posts.slice(0, 4).map((p) => {
     const v = view(p, lang);
-    return `<a href="${v.url}" role="menuitem"><img src="${esc(v.img.src)}" alt="" width="58" height="58" loading="lazy"><span class="t"><small>${esc(v.cat)} · ${v.dateShort}${v.fallback ? " · FR" : ""}</small><b>${esc(v.title)}</b></span></a>`;
+    return `<a href="${v.url}" role="menuitem"><img src="${esc(v.img.src)}" alt="" width="58" height="58" loading="lazy"><span class="t"><small>${esc(v.cat)}, ${v.dateShort}${v.fallback ? " (FR)" : ""}</small><b>${esc(v.title)}</b></span></a>`;
   }).join("");
   const fresh = (Date.now() - posts[0].date) / 864e5 < 30 ? `<span class="dot" aria-hidden="true"></span>` : "";
   return `<div class="dd"><button class="dd-btn" type="button" aria-haspopup="true" aria-expanded="false">${fresh}${t.news}${chev}</button>` +
-    `<div class="dd-menu" role="menu"><div class="dd-panel">${items}<a class="dd-all" href="${t.newsBase}" role="menuitem">${t.all} →</a></div></div></div>`;
+    `<div class="dd-menu" role="menu"><div class="dd-panel">${items}<a class="dd-all" href="${t.newsBase}" role="menuitem">${t.all}</a></div></div></div>`;
 }
 function drawerGroup(lang) {
   if (!posts.length) return "";
   const t = T[lang];
   return `<div class="drawer-news"><small>${t.news}</small>` +
     posts.slice(0, 3).map((p) => { const v = view(p, lang); return `<a href="${v.url}">${esc(v.title)}</a>`; }).join("") +
-    `<a class="all" href="${t.newsBase}">${t.all} →</a></div>`;
+    `<a class="all" href="${t.newsBase}">${t.all}</a></div>`;
 }
 function card(p, lang, feature = false) {
   const v = view(p, lang), t = T[lang];
   return `<a class="ncard${feature ? " feature" : ""}" href="${v.url}" data-cat="${v.catKey}"${v.fallback ? ' hreflang="fr"' : ""}>` +
     `<div class="ph">${imgTag(v.img, feature ? "(max-width:1020px) 100vw, 60vw" : "(max-width:640px) 100vw, (max-width:1020px) 50vw, 33vw", ' loading="lazy" decoding="async"')}</div>` +
     `<div class="bd"><div class="meta"><span class="ncat ${v.catKey}">${esc(v.cat)}</span><time class="ndate" datetime="${v.iso}">${v.date}</time>${v.fallback ? `<span class="lang-only">${t.frOnly}</span>` : ""}</div>` +
-    `<h3>${esc(v.title)}</h3><p>${esc(v.excerpt)}</p><span class="more">${t.read} →</span></div></a>`;
+    `<h3>${esc(v.title)}</h3><p>${esc(v.excerpt)}</p><span class="more">${t.read}</span></div></a>`;
 }
 function homeSection(lang) {
   if (!posts.length) return "";
   const t = T[lang];
   return `<section class="news-home" id="news">
   <div class="wrap">
-    <div class="news-head"><div><span class="eyebrow">${t.news}</span><h2>${t.latest}.</h2></div><a class="link-arrow" href="${t.newsBase}">${t.all} →</a></div>
+    <div class="news-head"><div><span class="eyebrow">${t.news}</span><h2>${t.latest}.</h2></div><a class="link-arrow" href="${t.newsBase}">${t.all}</a></div>
     <div class="ngrid">${posts.slice(0, 3).map((p) => card(p, lang)).join("")}</div>
   </div>
 </section>
@@ -222,7 +222,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 <body class="sub">
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="${b}" class="brand" aria-label="Maendeleo"><img src="/img/logo-scoop-maendeleo.png" width="46" height="46" alt="${lang === "fr" ? "Logo de la Société Coopérative Agricole Maendeleo" : "Maendeleo Agricultural Cooperative logo"}"><div>Maendeleo<small>SCOOP-CA · ${lang === "fr" ? "Sud-Kivu" : "South Kivu"}</small></div></a>
+    <a href="${b}" class="brand" aria-label="Maendeleo"><img src="/img/logo-scoop-maendeleo.png" width="46" height="46" alt="${lang === "fr" ? "Logo de la Société Coopérative Agricole Maendeleo" : "Maendeleo Agricultural Cooperative logo"}"><div>Maendeleo<small>SCOOP-CA, ${lang === "fr" ? "Sud-Kivu" : "South Kivu"}</small></div></a>
     <nav class="links" aria-label="${lang === "fr" ? "Navigation principale" : "Main navigation"}">
       ${links}
       ${dropdown(lang)}
@@ -254,7 +254,7 @@ ${body}
       <div><h5>Navigation</h5><ul><li><a href="${b}#about">${NAV[lang][0][1]}</a></li><li><a href="${b}#products">${NAV[lang][4][1]}</a></li><li><a href="${b}#lots">Lots</a></li><li><a href="${t.newsBase}">${t.news}</a></li><li><a href="${b}#faq">FAQ</a></li><li><a href="${b}#contact">Contact</a></li></ul></div>
       <div><h5>${lang === "fr" ? "Informations légales" : "Legal information"}</h5><ul><li>SCOOP-CA Maendeleo</li><li>Id. Nat. 19-H5300-N23413Z</li><li>RCCM CD/GOM/RCCM/23-B00082</li><li>NIF A2306573W</li></ul></div>
     </div>
-    <div class="legal"><span>© <span id="yr">${new Date().getFullYear()}</span> SCOOP-CA Maendeleo · Katana, ${lang === "fr" ? "Sud-Kivu" : "South Kivu"}</span><span style="font-family:var(--serif);font-style:italic">${lang === "fr" ? "« Uni pour un Café Compétitif »" : "“United for a Competitive Coffee”"}</span></div>
+    <div class="legal"><span>© <span id="yr">${new Date().getFullYear()}</span> SCOOP-CA Maendeleo, Katana, ${lang === "fr" ? "Sud-Kivu" : "South Kivu"}</span><span style="font-family:var(--serif);font-style:italic">${lang === "fr" ? "« Uni pour un Café Compétitif »" : "“United for a Competitive Coffee”"}</span></div>
   </div>
 </footer>
 <script src="/assets/news.js" defer></script>
@@ -275,7 +275,7 @@ for (const lang of ["fr", "en"]) {
   const grid = posts.length ? posts.map((p, i) => card(p, lang, i === 0)).join("") : `<p class="empty-news">${t.none}</p>`;
   const body = `<section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="${t.base}">${t.home}</a><span>›</span><span aria-current="page">${t.news}</span></nav>
-  <span class="eyebrow">SCOOP-CA Maendeleo</span><h1>${t.news}</h1><p class="lead">${t.lead}</p>${filters}
+  <h1>${t.news}</h1><p class="lead">${t.lead}</p>${filters}
 </div></section>
 <section class="news-list"><div class="wrap"><div class="ngrid" id="newsGrid">${grid}</div></div></section>`;
   write(`${t.newsBase.slice(1)}index.html`, shell(lang, {
@@ -299,7 +299,7 @@ for (const p of posts) {
     const shareUrl = encodeURIComponent(SITE + v.url), shareTxt = encodeURIComponent(v.title);
     const body = `<article class="article"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="${t.base}">${t.home}</a><span>›</span><a href="${t.newsBase}">${t.news}</a><span>›</span><span aria-current="page">${esc(clip(v.title, 60))}</span></nav>
-  <div class="meta"><span class="ncat ${v.catKey}">${esc(v.cat)}</span><time class="ndate" datetime="${v.iso}">${v.date}</time><span class="ndate">· ${v.minutes} ${t.min}</span></div>
+  <div class="meta"><span class="ncat ${v.catKey}">${esc(v.cat)}</span><time class="ndate" datetime="${v.iso}">${v.date}</time><span class="ndate">${v.minutes} ${t.min}</span></div>
   <h1>${esc(v.title)}</h1>
   <p class="lede">${esc(v.excerpt)}</p>
   ${p.image ? `<figure>${imgTag(v.img, "(max-width:1120px) 100vw, 1120px", ' fetchpriority="high" decoding="async"')}${p.imageAlt && p.imageAlt !== p.fr.title ? `<figcaption>${esc(p.imageAlt)}</figcaption>` : ""}</figure>` : ""}
